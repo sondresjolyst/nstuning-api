@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.6](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.5...v1.11.6) (2026-11-30)
+
+
+### Dependencies
+
+* **docker:** update mcr.microsoft.com/dotnet/aspnet from bc0d665 to ca396ec ([7933903](https://github.com/sondresjolyst/nstuning-api/commit/79339035eac3b76e3f6e65a586f207a96ec27cf4))
+* **docker:** update mcr.microsoft.com/dotnet/sdk from 65f3c7c to 2794448 ([7933903](https://github.com/sondresjolyst/nstuning-api/commit/79339035eac3b76e3f6e65a586f207a96ec27cf4))
+* **nuget:** update coverlet.collector from 10.1.0 to 10.1.1 ([f162e82](https://github.com/sondresjolyst/nstuning-api/commit/f162e8233194eb4b19a1cf2b5dee52245589660e))
+
 ## [1.11.5](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.4...v1.11.5) (2026-11-22)
 
 
