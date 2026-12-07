@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.11.6](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.5...v1.11.6) (2026-12-06)
+
+
+### Dependencies
+
+* **docker:** update mcr.microsoft.com/dotnet/aspnet from bc0d665 to ca396ec ([7933903](https://github.com/sondresjolyst/nstuning-api/commit/79339035eac3b76e3f6e65a586f207a96ec27cf4))
+* **docker:** update mcr.microsoft.com/dotnet/aspnet from ca396ec to 529e320 ([fd32f76](https://github.com/sondresjolyst/nstuning-api/commit/fd32f7676a4c90dfae12d2b4687a2c48a23e9cff))
+* **docker:** update mcr.microsoft.com/dotnet/sdk from 2794448 to df45bb8 ([fd32f76](https://github.com/sondresjolyst/nstuning-api/commit/fd32f7676a4c90dfae12d2b4687a2c48a23e9cff))
+* **docker:** update mcr.microsoft.com/dotnet/sdk from 65f3c7c to 2794448 ([7933903](https://github.com/sondresjolyst/nstuning-api/commit/79339035eac3b76e3f6e65a586f207a96ec27cf4))
+* **nuget:** update coverlet.collector from 10.1.0 to 10.1.1 ([f162e82](https://github.com/sondresjolyst/nstuning-api/commit/f162e8233194eb4b19a1cf2b5dee52245589660e))
+* **nuget:** update SjolystInnovation.AppKit.Auth from 2.0.0 to 2.1.0 ([e3001f4](https://github.com/sondresjolyst/nstuning-api/commit/e3001f4873afeb459db0c23c5bec7deabbcb220a))
+
 ## [1.11.5](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.4...v1.11.5) (2026-11-22)
 
 
