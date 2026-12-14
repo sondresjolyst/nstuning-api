@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.11.7](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.6...v1.11.7) (2026-12-13)
+
+
+### Dependencies
+
+* **docker:** update mcr.microsoft.com/dotnet/aspnet from 529e320 to ec42ae2 ([601d20c](https://github.com/sondresjolyst/nstuning-api/commit/601d20c768a6217a0c86f4a867b31392901cad52))
+* **docker:** update mcr.microsoft.com/dotnet/sdk from df45bb8 to 6a14ece ([601d20c](https://github.com/sondresjolyst/nstuning-api/commit/601d20c768a6217a0c86f4a867b31392901cad52))
+* **nuget:** update microsoft packages to 11.0.1 ([#258](https://github.com/sondresjolyst/nstuning-api/issues/258)) ([2256f0f](https://github.com/sondresjolyst/nstuning-api/commit/2256f0f4f04abe5f53d3d00a46055ede77b74e19))
+* **nuget:** update Serilog.AspNetCore from 11.0.0 to 11.0.1 ([8ee44bc](https://github.com/sondresjolyst/nstuning-api/commit/8ee44bc1e97703b128aeba064d040675ff96048c))
+* **nuget:** update Serilog.Sinks.Console from 6.1.1 to 6.1.2 ([8ee44bc](https://github.com/sondresjolyst/nstuning-api/commit/8ee44bc1e97703b128aeba064d040675ff96048c))
+* **nuget:** update System.IdentityModel.Tokens.Jwt from 8.23.0 to 8.25.0 ([8ee44bc](https://github.com/sondresjolyst/nstuning-api/commit/8ee44bc1e97703b128aeba064d040675ff96048c))
+* **nuget:** update xunit.runner.visualstudio from 4.0.1 to 4.0.2 ([8ee44bc](https://github.com/sondresjolyst/nstuning-api/commit/8ee44bc1e97703b128aeba064d040675ff96048c))
+* **nuget:** update xunit.v3 from 4.0.3 to 4.0.4 ([8ee44bc](https://github.com/sondresjolyst/nstuning-api/commit/8ee44bc1e97703b128aeba064d040675ff96048c))
+
 ## [1.11.6](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.5...v1.11.6) (2026-12-06)
 
 
