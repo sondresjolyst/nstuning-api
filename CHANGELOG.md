@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.8](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.7...v1.11.8) (2026-12-20)
+
+
+### Dependencies
+
+* **docker:** update mcr.microsoft.com/dotnet/aspnet from ec42ae2 to 5cc5fe8 ([7b67509](https://github.com/sondresjolyst/nstuning-api/commit/7b67509381fa12e20606eb44170d9abb5f0f93dd))
+* **docker:** update mcr.microsoft.com/dotnet/sdk from 6a14ece to 2a66030 ([7b67509](https://github.com/sondresjolyst/nstuning-api/commit/7b67509381fa12e20606eb44170d9abb5f0f93dd))
+* **nuget:** update Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 ([0b28afb](https://github.com/sondresjolyst/nstuning-api/commit/0b28afbea922af709420a183f1736ce351b563dd))
+
 ## [1.11.7](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.6...v1.11.7) (2026-12-13)
 
 
