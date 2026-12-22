@@ -16,7 +16,7 @@ namespace nstuning_api.Tests;
 /// Nobody can create an account on their own. An admin invites a person, who chooses a password with the
 /// emailed code and then signs in.
 /// </summary>
-public class AccountCreationTests : IClassFixture<BadRequestsTests.ApiFactory>
+public sealed class AccountCreationTests : IClassFixture<BadRequestsTests.ApiFactory>, IAsyncDisposable
 {
     private const string AdminEmail = "admin@nstuning.invalid";
     private const string AdminPassword = "Password1!";
@@ -30,6 +30,9 @@ public class AccountCreationTests : IClassFixture<BadRequestsTests.ApiFactory>
             services.RemoveAll<IAuthEmails<User>>();
             services.AddSingleton<IAuthEmails<User>>(_emails);
         }));
+
+    /// <summary>Stops the host this test built. xUnit owns the shared fixture and disposes it.</summary>
+    public ValueTask DisposeAsync() => _factory.DisposeAsync();
 
     [Fact]
     public async Task Register_IsGone()
