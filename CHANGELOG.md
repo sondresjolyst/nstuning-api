@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.8...v1.12.0) (2026-12-22)
+
+
+### Features
+
+* **auth:** remove public sign-up ([#263](https://github.com/sondresjolyst/nstuning-api/issues/263)) ([64a0c4d](https://github.com/sondresjolyst/nstuning-api/commit/64a0c4d96d5be2d56828da248f0dcd55247c8a4b))
+
 ## [1.11.8](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.7...v1.11.8) (2026-12-20)
 
 
