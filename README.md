@@ -45,7 +45,7 @@ Production reads these from the cluster secret.
 | Vehicle catalog | Brand, model, variant and engine, reused across runs |
 | Content | Home page sections and legal pages |
 | Contact | Enquiries emailed through Brevo |
-| Accounts | Sign-in, JWT and refresh tokens, password reset, roles |
+| Accounts | Sign-in, JWT and refresh tokens, password reset, roles. Admins create accounts by invite, there is no public sign-up |
 
 Browse `/swagger` on a running instance for the current surface.
 
