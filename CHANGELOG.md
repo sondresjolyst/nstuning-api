@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.1](https://github.com/sondresjolyst/nstuning-api/compare/v1.12.0...v1.12.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **logging:** log ASP.NET request lines only at warning ([#265](https://github.com/sondresjolyst/nstuning-api/issues/265)) ([857f8de](https://github.com/sondresjolyst/nstuning-api/commit/857f8de791d3cdbc3e69c97fc82c250b5b082778))
+
 ## [1.12.0](https://github.com/sondresjolyst/nstuning-api/compare/v1.11.8...v1.12.0) (2026-12-22)
 
 
