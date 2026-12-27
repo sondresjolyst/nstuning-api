@@ -40,12 +40,12 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="11.0.1" />
     <PackageReference Include="SjolystInnovation.AppKit.AdminStats" Version="2.0.1" />
-    <PackageReference Include="SjolystInnovation.AppKit.Auth" Version="2.2.0" />
-    <PackageReference Include="SjolystInnovation.AppKit.SiteSettings" Version="2.1.0" />
+    <PackageReference Include="SjolystInnovation.AppKit.Auth" Version="2.2.1" />
+    <PackageReference Include="SjolystInnovation.AppKit.SiteSettings" Version="2.2.0" />
     <PackageReference Include="SjolystInnovation.AppKit.Email" Version="2.0.0" />
     <PackageReference Include="SjolystInnovation.AppKit.Hosting" Version="2.0.1" />
     <PackageReference Include="SjolystInnovation.AppKit.Storage" Version="2.0.0" />
-    <PackageReference Include="SjolystInnovation.AppKit.Storage.Images" Version="2.0.2" />
+    <PackageReference Include="SjolystInnovation.AppKit.Storage.Images" Version="2.0.3" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
   </ItemGroup>
 
