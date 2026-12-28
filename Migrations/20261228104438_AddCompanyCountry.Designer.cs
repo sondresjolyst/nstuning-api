@@ -13,7 +13,7 @@ namespace nstuning_api.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
 [Migration("20261228104438_AddCompanyCountry")]
-partial class _20261228104438_AddCompanyCountry
+partial class AddCompanyCountry
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

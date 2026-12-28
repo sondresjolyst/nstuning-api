@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace nstuning_api.Migrations;
 
 /// <inheritdoc />
-public partial class _20261228104438_AddCompanyCountry : Migration
+public partial class AddCompanyCountry : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
