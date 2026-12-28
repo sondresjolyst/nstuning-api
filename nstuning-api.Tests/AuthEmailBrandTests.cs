@@ -35,4 +35,16 @@ public class AuthEmailBrandTests : TestBase
         Assert.Equal("923 202 374", brand.OrgNumber);
         Assert.False(brand.VatRegistered);
     }
+
+    [Fact]
+    public async Task GetBrandAsync_PrintsTheCountryLast()
+    {
+        await using var db = CreateDbContext();
+        db.AppSettings.Add(new AppSettings { AddressCountry = "Norway" });
+        await db.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+        var brand = await new AuthEmailBrand(db).GetBrandAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("Håbakken 7, 4355 Kvernaland, Norway", brand.Address);
+    }
 }
