@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.13.0](https://github.com/sondresjolyst/nstuning-api/compare/v1.12.1...v1.13.0) (2026-12-28)
+
+
+### Features
+
+* **settings:** store the company country ([#272](https://github.com/sondresjolyst/nstuning-api/issues/272)) ([7f50b40](https://github.com/sondresjolyst/nstuning-api/commit/7f50b40b5e3e45a95fe9741ba3d8520ebb09a3fc))
+
+
+### Dependencies
+
+* **docker:** update mcr.microsoft.com/dotnet/aspnet from 5cc5fe8 to 7307feb ([3de0578](https://github.com/sondresjolyst/nstuning-api/commit/3de05781d01995341d66f4a1e8c2e52b2acd1f40))
+* **docker:** update mcr.microsoft.com/dotnet/sdk from 2a66030 to d50f6bd ([3de0578](https://github.com/sondresjolyst/nstuning-api/commit/3de05781d01995341d66f4a1e8c2e52b2acd1f40))
+* **nuget:** update Mapster from 10.0.14 to 10.0.15 ([03e9f2d](https://github.com/sondresjolyst/nstuning-api/commit/03e9f2de9dabb2e48d90827d010ca73a13b25163))
+* **nuget:** update Mapster.DependencyInjection from 10.0.14 to 10.0.15 ([03e9f2d](https://github.com/sondresjolyst/nstuning-api/commit/03e9f2de9dabb2e48d90827d010ca73a13b25163))
+* **nuget:** update SjolystInnovation.AppKit.Auth from 2.2.0 to 2.2.1 ([29b11a0](https://github.com/sondresjolyst/nstuning-api/commit/29b11a0272a45de2906fe9da641a553eb24e7157))
+* **nuget:** update SjolystInnovation.AppKit.SiteSettings from 2.1.0 to 2.2.0 ([29b11a0](https://github.com/sondresjolyst/nstuning-api/commit/29b11a0272a45de2906fe9da641a553eb24e7157))
+* **nuget:** update SjolystInnovation.AppKit.Storage.Images from 2.0.2 to 2.0.3 ([29b11a0](https://github.com/sondresjolyst/nstuning-api/commit/29b11a0272a45de2906fe9da641a553eb24e7157))
+
 ## [1.12.1](https://github.com/sondresjolyst/nstuning-api/compare/v1.12.0...v1.12.1) (2026-12-22)
 
 
