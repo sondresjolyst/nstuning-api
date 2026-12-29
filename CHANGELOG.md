@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.1](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.0...v1.13.1) (2026-12-29)
+
+
+### Dependencies
+
+* **nuget:** update dependency sjolystinnovation.appkit.storage.images to 2.1.0 ([#273](https://github.com/sondresjolyst/nstuning-api/issues/273)) ([b0dfefb](https://github.com/sondresjolyst/nstuning-api/commit/b0dfefbe073243cfbd412003f96fc851c5100d73))
+
 ## [1.13.0](https://github.com/sondresjolyst/nstuning-api/compare/v1.12.1...v1.13.0) (2026-12-28)
 
 
