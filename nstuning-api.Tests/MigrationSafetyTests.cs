@@ -8,7 +8,33 @@ namespace nstuning_api.Tests;
 
 public class MigrationSafetyTests
 {
-    private const string LastUnchecked = "20261228104438_AddCompanyCountry";
+    private static readonly string[] Released =
+    [
+        "20260611154130_Initial",
+        "20260611155959_AddHomePageContent",
+        "20260611203753_AddBranding",
+        "20260612165551_AddContentImagesAndCoverFk",
+        "20260612171854_UseGuidContentImageId",
+        "20260612175218_AddDailyStatSnapshots",
+        "20260612184810_AddCarBrands",
+        "20260612185800_AddVehicleCatalog",
+        "20260612191400_AddCarVariants",
+        "20260613075836_AddPasswordReset",
+        "20260613094346_AddCompanyAddress",
+        "20260616160437_AddDynoHubEngineFigures",
+        "20260616170530_AddCompanyOrgAndVat",
+        "20260616174820_AddContentImageVariants",
+        "20260616190947_AddDynoDate",
+        "20260617180504_DecoupleVehicleCatalog",
+        "20260622180028_AddDynoRunDisplacementAndPressure",
+        "20261015163157_SplitCompanyAddress",
+        "20261016213750_ContentImageDimensions",
+        "20261017070355_AddLegalPages",
+        "20261017094446_MoveHomeContentToPageSections",
+        "20261018081557_DropHomePageJson",
+        "20261020141931_LegalPageRevisions",
+        "20261228104438_AddCompanyCountry",
+    ];
 
     // During a deploy the old pod still serves while the new pod migrates, so a change it cannot live with breaks its
     // requests. An id listed here must be the contract or backfill step of an expand and contract across two releases.
@@ -22,11 +48,11 @@ public class MigrationSafetyTests
             .Select(t => (Type: t, Id: t.GetCustomAttribute<MigrationAttribute>()?.Id))
             .Where(m => m.Id is not null)
             .ToList();
-        Assert.NotEmpty(migrations);
-        Assert.Contains(migrations, m => m.Id == LastUnchecked);
+        Assert.NotEmpty(Released);
+        Assert.All(Released, id => Assert.Contains(migrations, m => m.Id == id));
 
         var offending = migrations
-            .Where(m => string.CompareOrdinal(m.Id, LastUnchecked) > 0 && !AllowedContractSteps.Contains(m.Id!))
+            .Where(m => !Released.Contains(m.Id) && !AllowedContractSteps.Contains(m.Id!))
             .SelectMany(m => ((Migration)Activator.CreateInstance(m.Type)!).UpOperations
                 .Select(Problem)
                 .OfType<string>()
@@ -34,6 +60,41 @@ public class MigrationSafetyTests
             .ToList();
 
         Assert.Empty(offending);
+    }
+
+    [Fact]
+    public void The_rules_flag_changes_the_previous_release_cannot_run_against()
+    {
+        Assert.NotNull(Problem(new DropTableOperation { Name = "Cars" }));
+        Assert.NotNull(Problem(new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = false }));
+        Assert.NotNull(Problem(new AlterColumnOperation
+        {
+            Table = "Cars",
+            Name = "Vin",
+            ClrType = typeof(string),
+            IsNullable = false,
+            OldColumn = new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = true }
+        }));
+        Assert.NotNull(Problem(new AlterColumnOperation
+        {
+            Table = "Cars",
+            Name = "Vin",
+            ClrType = typeof(string),
+            IsNullable = false,
+            OldColumn = new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = false, DefaultValue = "" }
+        }));
+        Assert.NotNull(Problem(new SqlOperation { Sql = "UPDATE \"Cars\" SET \"Vin\" = ''" }));
+
+        Assert.Null(Problem(new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = true }));
+        Assert.Null(Problem(new AlterColumnOperation
+        {
+            Table = "Cars",
+            Name = "Vin",
+            ClrType = typeof(string),
+            ColumnType = "text",
+            IsNullable = true,
+            OldColumn = new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = true }
+        }));
     }
 
     private static string? Problem(MigrationOperation op) => op switch
@@ -54,9 +115,14 @@ public class MigrationSafetyTests
         _ => null
     };
 
-    private static bool Narrows(AlterColumnOperation a) =>
-        (a.OldColumn.IsNullable && !a.IsNullable)
-        || a.ClrType != a.OldColumn.ClrType
-        || a.ColumnType != a.OldColumn.ColumnType
-        || (a.MaxLength is int max && (a.OldColumn.MaxLength is null || max < a.OldColumn.MaxLength));
+    private static bool Narrows(AlterColumnOperation a)
+    {
+        var old = a.OldColumn;
+        return (old.IsNullable && !a.IsNullable)
+            || (a.ClrType is not null && old.ClrType is not null && a.ClrType != old.ClrType)
+            || (a.ColumnType is not null && old.ColumnType is not null && a.ColumnType != old.ColumnType)
+            || (a.MaxLength is int max && (old.MaxLength is null || max < old.MaxLength))
+            || (!a.IsNullable && (old.DefaultValue is not null || old.DefaultValueSql is not null)
+                && a.DefaultValue is null && a.DefaultValueSql is null);
+    }
 }
