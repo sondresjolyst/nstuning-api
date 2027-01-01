@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.3](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.2...v1.13.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **images:** move to Storage.Images 3.0.0 with unique rendition index ([#278](https://github.com/sondresjolyst/nstuning-api/issues/278)) ([a8993bc](https://github.com/sondresjolyst/nstuning-api/commit/a8993bc0ad15ca6d104764e905625867a0b463a0))
+
 ## [1.13.2](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.1...v1.13.2) (2027-01-01)
 
 
