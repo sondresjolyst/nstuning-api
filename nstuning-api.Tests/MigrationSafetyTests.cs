@@ -84,6 +84,40 @@ public class MigrationSafetyTests
             OldColumn = new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = false, DefaultValue = "" }
         }));
         Assert.NotNull(Problem(new SqlOperation { Sql = "UPDATE \"Cars\" SET \"Vin\" = ''" }));
+        Assert.NotNull(Problem(new DropColumnOperation { Table = "Cars", Name = "Vin" }));
+        Assert.NotNull(Problem(new DropIndexOperation { Table = "Cars", Name = "IX_Cars_Vin" }));
+        Assert.NotNull(Problem(new DropPrimaryKeyOperation { Table = "Cars", Name = "PK_Cars" }));
+        Assert.NotNull(Problem(new DropUniqueConstraintOperation { Table = "Cars", Name = "AK_Cars_Vin" }));
+        Assert.NotNull(Problem(new RenameTableOperation { Name = "Cars", NewName = "Vehicles" }));
+        Assert.NotNull(Problem(new RenameColumnOperation { Table = "Cars", Name = "Vin", NewName = "ChassisNumber" }));
+        Assert.NotNull(Problem(new RenameIndexOperation { Table = "Cars", Name = "IX_Cars_Vin", NewName = "IX_Cars_ChassisNumber" }));
+        Assert.NotNull(Problem(new AddCheckConstraintOperation { Table = "Cars", Name = "CK_Cars_Vin", Sql = "length(\"Vin\") = 17" }));
+        Assert.NotNull(Problem(new AlterColumnOperation
+        {
+            Table = "Cars",
+            Name = "Vin",
+            ClrType = typeof(string),
+            MaxLength = 17,
+            IsNullable = true,
+            OldColumn = new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), MaxLength = 50, IsNullable = true }
+        }));
+        Assert.NotNull(Problem(new AlterColumnOperation
+        {
+            Table = "Cars",
+            Name = "Mileage",
+            ClrType = typeof(int),
+            IsNullable = true,
+            OldColumn = new AddColumnOperation { Table = "Cars", Name = "Mileage", ClrType = typeof(long), IsNullable = true }
+        }));
+        Assert.NotNull(Problem(new AlterColumnOperation
+        {
+            Table = "Cars",
+            Name = "Mileage",
+            ClrType = typeof(int),
+            ColumnType = "smallint",
+            IsNullable = true,
+            OldColumn = new AddColumnOperation { Table = "Cars", Name = "Mileage", ClrType = typeof(int), ColumnType = "integer", IsNullable = true }
+        }));
 
         Assert.Null(Problem(new AddColumnOperation { Table = "Cars", Name = "Vin", ClrType = typeof(string), IsNullable = true }));
         Assert.Null(Problem(new AlterColumnOperation
