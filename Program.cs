@@ -134,15 +134,7 @@ namespace nstuning_api
             await app.Services.SeedAppKitRolesAsync(RoleNames.AllRoles);
             await app.Services.SeedAppKitFirstAdminAsync<User>(app.Configuration, u => new User { FirstName = u.FirstName, LastName = u.LastName });
 
-            using (var scope = app.Services.CreateScope())
-            {
-                var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-                if (await context.AppSettings.FindAsync(1) == null)
-                {
-                    context.AppSettings.Add(new AppSettings());
-                    await context.SaveChangesAsync();
-                }
-            }
+            await app.Services.SeedAppSettingsAsync();
             await app.Services.SeedAppKitLegalPagesAsync<ApplicationDbContext>(LegalSeedText.All);
 
             app.UseAppKitForwardedHeaders();
