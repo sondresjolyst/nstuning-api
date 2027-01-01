@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.2](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.1...v1.13.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update appkit hosting to 2.0.2 ([#279](https://github.com/sondresjolyst/nstuning-api/issues/279)) ([808c4bc](https://github.com/sondresjolyst/nstuning-api/commit/808c4bcad42a69e14ff6d44f82578a3e328f32df))
+* **settings:** seed the site settings row under an advisory lock ([#276](https://github.com/sondresjolyst/nstuning-api/issues/276)) ([3a17470](https://github.com/sondresjolyst/nstuning-api/commit/3a17470468573c17275241890ca3fbd4f696b943))
+
 ## [1.13.1](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.0...v1.13.1) (2026-12-29)
 
 
