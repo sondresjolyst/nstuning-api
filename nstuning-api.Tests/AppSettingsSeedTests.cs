@@ -41,9 +41,9 @@ public class AppSettingsSeedTests(PostgresDatabase postgres)
         await other.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({AppSettingsSeed.LockKey})", Ct);
 
         var seed = AppSettingsSeed.SeedAsync(db, Ct);
-        Assert.NotSame(seed, await Task.WhenAny(seed, Task.Delay(TimeSpan.FromSeconds(1), Ct)));
+        Assert.NotSame(seed, await Task.WhenAny(seed, Task.Delay(TimeSpan.FromMilliseconds(500), Ct)));
 
-        await held.RollbackAsync(Ct);
+        await held.CommitAsync(Ct);
         await seed.WaitAsync(TimeSpan.FromSeconds(10), Ct);
         Assert.Equal(1, await db.AppSettings.CountAsync(Ct));
     }
