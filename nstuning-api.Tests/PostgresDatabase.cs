@@ -34,8 +34,11 @@ public sealed class PostgresDatabase : IAsyncLifetime
         return db;
     }
 
-    public ApplicationDbContext NewContextOn(ApplicationDbContext existing) =>
-        Create(existing.Database.GetConnectionString()!);
+    public ApplicationDbContext NewContextOn(ApplicationDbContext existing, string? applicationName = null) =>
+        Create(new NpgsqlConnectionStringBuilder(existing.Database.GetConnectionString()!)
+        {
+            ApplicationName = applicationName
+        }.ConnectionString);
 
     private static ApplicationDbContext Create(string connectionString) =>
         new(new DbContextOptionsBuilder<ApplicationDbContext>()

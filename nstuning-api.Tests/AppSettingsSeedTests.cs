@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using nstuning_api.Infrastructure;
+using nstuning_api.Models;
 using Xunit;
 
 namespace nstuning_api.Tests;
@@ -37,14 +38,32 @@ public class AppSettingsSeedTests(PostgresDatabase postgres)
     {
         await using var db = await postgres.NewContextAsync();
         await using var other = postgres.NewContextOn(db);
+        var seedName = $"seed-{Guid.NewGuid():N}";
+        await using var seeder = postgres.NewContextOn(db, seedName);
         await using var held = await other.Database.BeginTransactionAsync(Ct);
         await other.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({AppSettingsSeed.LockKey})", Ct);
 
-        var seed = AppSettingsSeed.SeedAsync(db, Ct);
-        Assert.NotSame(seed, await Task.WhenAny(seed, Task.Delay(TimeSpan.FromMilliseconds(500), Ct)));
+        var seed = AppSettingsSeed.SeedAsync(seeder, Ct);
+        await WaitForLockWaitAsync(db, seedName, seed);
 
         await held.CommitAsync(Ct);
         await seed.WaitAsync(TimeSpan.FromSeconds(10), Ct);
         Assert.Equal(1, await db.AppSettings.CountAsync(Ct));
+    }
+
+    private static async Task WaitForLockWaitAsync(ApplicationDbContext db, string applicationName, Task seed)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (DateTime.UtcNow < deadline)
+        {
+            Assert.False(seed.IsCompleted, "The seed finished while another instance held the lock.");
+            var waiting = await db.Database
+                .SqlQuery<int>($"SELECT count(*)::int AS \"Value\" FROM pg_stat_activity WHERE application_name = {applicationName} AND wait_event_type = 'Lock'")
+                .SingleAsync(Ct);
+            if (waiting > 0)
+                return;
+            await Task.Delay(50, Ct);
+        }
+        Assert.Fail("The seed never waited for the lock.");
     }
 }
