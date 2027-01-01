@@ -38,7 +38,12 @@ public class MigrationSafetyTests
 
     // During a deploy the old pod still serves while the new pod migrates, so a change it cannot live with breaks its
     // requests. An id listed here must be the contract or backfill step of an expand and contract across two releases.
-    private static readonly HashSet<string> AllowedContractSteps = [];
+    private static readonly HashSet<string> AllowedContractSteps =
+    [
+        // Deletes repeated renditions and swaps the image index for a unique one led by the same column.
+        // The previous release catches a failed rendition write and serves a stand-in rendition or the original.
+        "20270101091406_UniqueContentImageVariantWidth",
+    ];
 
     [Fact]
     public void New_migrations_keep_the_schema_usable_by_the_previous_release()
