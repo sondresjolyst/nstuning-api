@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.5](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.4...v1.13.5) (2027-01-02)
+
+
+### Dependencies
+
+* **nuget:** bump SjolystInnovation.AppKit.Hosting to 2.0.3 ([#284](https://github.com/sondresjolyst/nstuning-api/issues/284)) ([3f4464e](https://github.com/sondresjolyst/nstuning-api/commit/3f4464e1cf33f9ae2f5cd0db9ecf0709c5280eae))
+
 ## [1.13.4](https://github.com/sondresjolyst/nstuning-api/compare/v1.13.3...v1.13.4) (2027-01-01)
 
 
